@@ -114,20 +114,20 @@ resource "aws_instance" "web" {
 
   user_data = <<-EOF
               #!/bin/bash
-              apt update -y
-              apt install nginx git -y
+              sudo apt update -y
+              sudo apt install nginx git -y
 
-              systemctl start nginx
-              systemctl enable nginx
+              sudo systemctl start nginx
+              sudo systemctl enable nginx
 
-              rm -rf /var/www/html/*
+              sudo rm -rf /var/www/html/*
               git clone ${var.github_repo} /tmp/site
 
-              cp -r /tmp/site/website/* /var/www/html/
+              sudo cp -r /tmp/site/website/* /var/www/html/
 
-              chown -R www-data:www-data /var/www/html/
+              sudo chown -R www-data:www-data /var/www/html/
 
-              systemctl restart nginx
+              sudo systemctl restart nginx
               EOF
 
   tags = {
